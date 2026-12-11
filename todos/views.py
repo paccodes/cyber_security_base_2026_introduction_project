@@ -1,0 +1,59 @@
+from django.contrib.auth.decorators import login_required
+from django.shortcuts import get_object_or_404, redirect, render
+from django.views.decorators.http import require_POST
+
+from .forms import TodoForm
+from .models import Todo
+
+
+# Create your views here.
+@login_required
+def get_todos(request):
+    todos = Todo.objects.filter(user=request.user)
+
+    return render(request, "todos/todo_list.html", {"todos": todos})
+
+
+@login_required
+def create_todo(request):
+    if request.method == "POST":
+        form = TodoForm(request.POST)
+
+        if form.is_valid():
+            todo = form.save(commit=False)
+            todo.user = request.user
+            todo.save()
+
+            return redirect("get_todos")
+
+    else:
+        form = TodoForm()
+
+    return render(request, "todos/todo_form.html", {"form": form})
+
+
+@login_required
+def edit_todo(request, pk):
+    todo = get_object_or_404(Todo, pk=pk, user=request.user)
+
+    if request.method == "POST":
+        form = TodoForm(request.POST, instance=todo)
+
+        if form.is_valid():
+            form.save()
+
+            return redirect("get_todos")
+
+    else:
+        form = TodoForm(instance=todo)
+
+    return render(request, "todos/todo_form.html", {"form": form, "todo": todo})
+
+
+@login_required
+@require_POST
+def delete_todo(request, pk):
+    todo = get_object_or_404(Todo, pk=pk, user=request.user)
+    todo.delete()
+
+    return redirect("get_todos")

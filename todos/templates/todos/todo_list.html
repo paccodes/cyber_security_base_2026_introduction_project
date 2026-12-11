@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>My todos</h1>
+<p><a href="{% url 'create_todo' %}">+ Create todo</a></p>
+
+<ul>
+    {% for todo in todos %}
+    <li>
+        {% if todo.done %}<s>{{ todo.title }}</s>{% else %}{{ todo.title }}{% endif %}
+        · <a href="{% url 'edit_todo' todo.pk %}">Edit</a>
+        · <form method="post" action="{% url 'delete_todo' todo.pk %}" style="display:inline">
+            {% csrf_token %}
+            <button type="submit" onclick="return confirm('Delete this todo?')">Delete</button>
+        </form>
+    </li>
+    {% empty %}
+    <li>Nothing to do...</li>
+    {% endfor %}
+</ul>
+{% endblock %}
