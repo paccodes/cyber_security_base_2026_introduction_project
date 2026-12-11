@@ -34,7 +34,8 @@ def create_todo(request):
 
 @login_required
 def edit_todo(request, pk):
-    todo = get_object_or_404(Todo, pk=pk, user=request.user)
+    todo = get_object_or_404(Todo, pk=pk)
+    # todo = get_object_or_404(Todo, pk=pk, user=request.user)
 
     if request.method == "POST":
         form = TodoForm(request.POST, instance=todo)
