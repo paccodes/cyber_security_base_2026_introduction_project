@@ -4,6 +4,11 @@
 <h1>My todos</h1>
 <p><a href="{% url 'create_todo' %}">+ Create todo</a></p>
 
+<form method="get" action="{% url 'search_todos' %}">
+    <input name="query" placeholder="Search todos">
+    <button>Search</button>
+</form>
+
 <ul>
     {% for todo in todos %}
     <li>

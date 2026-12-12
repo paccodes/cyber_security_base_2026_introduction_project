@@ -15,6 +15,15 @@ def get_todos(request):
     return render(request, "todos/todo_list.html", {"todos": todos})
 
 
+@login_required
+def search_todos(request):
+    query = request.GET.get("query", "")
+    todos = Todo.objects.raw(f"SELECT * FROM todos_todo WHERE title LIKE '%{query}%'")
+    # todos = Todo.objects.filter(user=request.user, title__icontains=query)
+
+    return render(request, "todos/todo_list.html", {"todos": todos})
+
+
 @csrf_exempt
 @login_required
 def create_todo(request):
