@@ -1,5 +1,6 @@
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
+from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
 
 from .forms import TodoForm
@@ -14,6 +15,7 @@ def get_todos(request):
     return render(request, "todos/todo_list.html", {"todos": todos})
 
 
+@csrf_exempt
 @login_required
 def create_todo(request):
     if request.method == "POST":

