@@ -1,10 +1,15 @@
+import logging
+
 from django.contrib.auth.decorators import login_required
+from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
 
 from .forms import TodoForm
 from .models import Todo
+
+# logger = logging.getLogger("todos.security")
 
 
 # Create your views here.
@@ -66,6 +71,12 @@ def edit_todo(request, pk):
 @require_POST
 def delete_todo(request, pk):
     todo = get_object_or_404(Todo, pk=pk, user=request.user)
+    # try:
+    #    todo = get_object_or_404(Todo, pk=pk, user=request.user)
+    # except Http404:
+    #    username = request.user.username
+    #    logger.warning(f"User {username} attempted to delete todo with ID {pk}")
+    #    raise
     todo.delete()
 
     return redirect("get_todos")
